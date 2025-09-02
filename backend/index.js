@@ -4,11 +4,14 @@ import mongoose from 'mongoose';
 
 const app = express();
 
+app.use(express.json());
 
 app.get ('/', (request, response) => {
     console.log(request);
-    return response.status(234).send("Hello World");
+    return response.status(234).send("Welcome");
 });
+
+app.use('/api/todos', todosRoute);
 
 mongoose.connect(mongoDbURL)
     .then(() => {
