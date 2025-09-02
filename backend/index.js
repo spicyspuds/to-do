@@ -1,6 +1,7 @@
 import express from "express";
 import { mongoDbURL, PORT } from "./config.js";
 import mongoose from 'mongoose';
+import todosRoute from "./routes/todoRoutes.js";
 
 const app = express();
 
