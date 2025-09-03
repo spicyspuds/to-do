@@ -61,4 +61,10 @@ router.delete('/', async (request, response) => {
     }
 });
 
+
+import cors from 'cors';
+
+app.use(cors());
+​
+
 export default router;
