@@ -1,7 +1,9 @@
 import express from 'express';
 import { toDo } from '../models/todoModel.js';
+import cors from 'cors';
 
 const router = express.Router();
+const app = express();
 
 
 router.post('/', async (request, response) => {
@@ -62,9 +64,6 @@ router.delete('/', async (request, response) => {
 });
 
 
-import cors from 'cors';
-
 app.use(cors());
-​
 
 export default router;
