@@ -1,5 +1,4 @@
-
-import Plus from "./assets/Plus.jsx";
+import Plus from "./assets/plus.jsx";
 
 const ToDoForm = ({ newItem, setNewItem, addTodo }) => {
     return (

@@ -1,3 +1,4 @@
+//App.jsx
 import { useEffect, useState } from "react";
 import "./index.css";
 import axios from 'axios';
@@ -15,14 +16,34 @@ const App = () => {
       });
   }, []);
 
+//function for adding todos
+ const addTodo = async (e) => {
+  e.preventDefault();
+  const data = { title: newItem };
+  try {
+    const response = await axios.post('http://localhost:5555/api/todos', data);
+    setTodos([...todos, response.data]);
+    setNewItem('');
+  } catch (error) {
+    console.error("Error adding todo:", error);
+  }
+};
 
+//function for deleting todos
+  const deleteTodo = async (id) => {
+    try {
+      await axios.delete(`http://localhost:5555/api/todos/${id}`);
+      setTodos(todos.filter(todo => todo._id !== id));
+    } catch (error) {
+      console.error("Error deleting todo:", error);
+    }
+  };
 
   return (
     <div className="frame">
       <h1 className="text-wrapper">todo list</h1>
-      
-      <ToDoForm newItem={newItem} setNewItem={setNewItem}/>
-      <ToDoList todos={todos}/>
+      <ToDoForm newItem={newItem} setNewItem={setNewItem} addTodo={addTodo} />
+      <ToDoList todos={todos} deleteTodo={deleteTodo} />
     </div>
   );
 };
