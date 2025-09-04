@@ -4,7 +4,7 @@ import cors from 'cors';
 
 const router = express.Router();
 const app = express();
-
+app.use(cors());
 
 router.post('/', async (request, response) => {
     try {
@@ -46,12 +46,13 @@ router.get('/', async (request, response) => {
 });
 
 
-router.delete('/', async (request, response) => {
+// Route to Delete ToDos
+router.delete('/:id', async (request, response) => {
     try {
-        const {id} = request.params;
+        const { id } = request.params;
 
-        const todo = await toDo;
-        if (!toDo) {
+        const todo = await toDo.findByIdAndDelete(id);
+        if (!todo) {
             return response.status(404).json({ message: 'todo not found' })
         }
 
@@ -63,7 +64,32 @@ router.delete('/', async (request, response) => {
     }
 });
 
+router.put('/:id', async (request, response) => {
+  try {
+    const { id } = request.params;
 
-app.use(cors());
+    if (!request.body.title) {
+      return response.status(400).json({ message: 'You need to include request field: title' });
+    }
+
+    const updatedToDo = await toDo.findByIdAndUpdate(
+      id,
+      { title: request.body.title },
+      { new: true }
+    );
+
+    if (!updatedToDo) {
+      return response.status(404).json({ message: 'todo not found' });
+    }
+
+    return response.status(200).json(updatedToDo);
+
+  } catch (error) {
+    console.log(error.message);
+    return response.status(500).send({ message: error.message });
+  }
+});
+
+
 
 export default router;

@@ -1,4 +1,4 @@
-import Trash from "./assets/trash.jsx";
+import Trash from "./assets/Trash.jsx";
 
 const ToDoItem = ({ todo, deleteTodo }) => {
     return (
