@@ -1,10 +1,12 @@
 import ToDoItem from "./ToDoItem";
 
-const ToDoList = () => {
+const ToDoList = ({ todos, deleteTodo }) => {
     return (
         <div>
+            {todos.map(todo => (
                 
-                <ToDoItem />
+                <ToDoItem key={todo._id} todo={todo} deleteTodo={deleteTodo}  />
+            ))}
         </div>
     );
 };
