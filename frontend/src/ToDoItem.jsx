@@ -1,17 +1,15 @@
-import Trash from "./assets/Trash.jsx";
 
-const ToDoItem = ({ todo, deleteTodo }) => {
+import ToDoItem from "./ToDoItem";
+
+const ToDoList = ({todos}) => {
     return (
-       
-        <div className="tasks">
-            <input className="check" type="checkbox" />
-            <div className="integer-urna">{todo.title}</div>
-            <button onClick={() => deleteTodo(todo._id)} className="trash">
-                <Trash />
-            </button>
+        <div>
+            {todos.map(todo => (
+                
+                <ToDoItem key={todo._id} todo={todo} deleteTodo={deleteTodo}  />
+            ))}
         </div>
-    
     );
 };
 
-export default ToDoItem;
+export default ToDoList;

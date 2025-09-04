@@ -1,10 +1,10 @@
-//ToDoForm.jsx
+
 import Plus from "./assets/Plus.jsx";
 
-const ToDoForm = ({ newItem, setNewItem}) => {
+const ToDoForm = ({ newItem, setNewItem, addTodo }) => {
     return (
         <div className="todo">
-            <form className="new-task">
+            <form onSubmit={addTodo} className="new-task">
                 <div>
                     <input
                         type="text"
